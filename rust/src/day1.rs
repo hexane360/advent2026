@@ -32,14 +32,14 @@ pub fn run(test: bool) -> Result<(), String> {
 
     if verbosity > 0 {
         let mut lock = io::stdout().lock();
-        writeln!(lock, "Counts: ").unwrap();
+        writeln!(lock, "Counts:").unwrap();
         for (k, v) in entries.iter() {
             writeln!(lock, "{k:5} {v:5}").unwrap();
         }
     }
 
     let prod: u64 = [0, 1, 2].into_iter().map(|i| entries[i].0).product();
-    println!("Most common: {prod}");
+    println!(" Most common: {prod}");
     let prod: u64 = [0, 1, 2].into_iter().map(|i| entries[entries.len() - i - 1].0).product();
     println!("Least common: {prod}");
 
