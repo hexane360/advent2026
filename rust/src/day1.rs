@@ -21,7 +21,6 @@ pub fn run(test: bool) -> Result<(), String> {
     let mut input_path = input_dir().to_owned();
     input_path.push(if test { "day1_test.txt" } else { "day1.txt" });
 
-    println!("input_path: {:?}", input_path);
     let file = File::open(input_path).expect("Failed to open input file");
     let mut map = HashMap::new();
     process_lines(&mut map, BufReader::new(file).lines())?;

@@ -19,12 +19,17 @@ enum Problem {
         #[arg(long)]
         test: bool,
     },
+    Day2 {
+        #[arg(long)]
+        test: bool,
+    },
 }
 
 impl Problem {
     fn run(&self) -> Result<(), String> {
         match self {
             Self::Day1 { test } => { advent2026::day1::run(*test) },
+            Self::Day2 { test } => { advent2026::day2::run(*test) },
         }
     }
 }
