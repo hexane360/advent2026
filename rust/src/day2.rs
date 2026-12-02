@@ -100,7 +100,7 @@ where I: Iterator<Item = Result<u8, E>>,
     let mut pos = 0;
     loop {
         if let Some(l) = &mut lock {
-            writeln!(l, "self-hops of {} on {:?}", counts[pos] * 6, Color::try_from(pos as u8).unwrap()).unwrap();
+            writeln!(l, "self-hops of {} on {:?}", counts[pos] * N, Color::try_from(pos as u8).unwrap()).unwrap();
         }
         total += counts[pos] * N;
         counts[pos] = 0;
